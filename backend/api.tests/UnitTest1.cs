@@ -1,5 +1,6 @@
 namespace api.tests;
 
+
 public class Tests
 {
     [SetUp]
@@ -12,4 +13,5 @@ public class Tests
     {
         Assert.Pass();
     }
+
 }

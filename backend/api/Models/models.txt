@@ -1,0 +1,79 @@
+using System.ComponentModel.DataAnnotations.Schema;
+
+namespace api.Models
+{
+    [Table("categories")]
+    public class Category
+    {
+        public int Id { get; set; }
+        public string? Name { get; set; }
+        public string? Color { get; set; }
+        public string? UserId { get; set; }
+
+        // Navigation properties
+        public User? User { get; set; }
+        public ICollection<Subject> Subjects { get; set; } = new List<Subject>();
+    }
+}using System.ComponentModel.DataAnnotations.Schema;
+
+namespace api.Models
+{
+    [Table("subjects")]
+    public class Subject
+    {
+        public int Id { get; set; }
+        public string? Name {get; set;}
+
+        // Foreign Keys
+        public int CategoryId { get; set; }
+        public Category? Category { get; set; }
+
+        public ICollection<TaskItem> Tasks { get; set; } = [];
+    }
+}using System.ComponentModel.DataAnnotations.Schema;
+
+namespace api.Models
+{
+    public enum TaskStatus
+    {
+        Completed,
+        Pending,
+        Upcoming,
+        Overdue
+    }
+
+    [Table("tasks")]
+    public class TaskItem
+    {
+        public int Id { get; set; }
+        public string? Title { get; set; }
+        public string? Description { get; set; }
+        public TaskStatus? Status { get; set; }
+        public DateTime Deadline { get; set; }
+
+        // Foreign Keys
+        public int SubjectId { get; set; }
+
+        // Navigation properties
+        public Subject? Subject { get; set; }
+    }
+}using System.ComponentModel.DataAnnotations.Schema;
+
+namespace api.Models
+{
+    [Table("users")]
+    public class User
+    {
+        public int Id { get; set; }
+        public string? Username { get; set; }
+        public string? FirstName { get; set; }
+        public string? LastName { get; set; }  
+        public string? Email { get; set; }
+        public string? Password { get; set; }
+        
+        // Navigation properties
+        public ICollection<Category> Categories { get; set; } = [];
+        public ICollection<Subject> Subjects { get; set; } = [];
+        public ICollection<TaskItem> Tasks { get; set; } = [];
+    }
+}
